@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+logs/
+results/runs/
+results/runs.jsonl
+data/*
+!data/pubchem_aromaticity_dglgraph.bin

@@ -1,0 +1,24 @@
+dataset: aromaticity
+data_dir: data
+n_cls_per_task: 2
+epochs: 50
+batch_size: 32
+lr: 0.001
+hidden: 64
+mlp_hidden: 64
+seeds: [123, 133, 143, 153, 163]
+
+# replay buffer and PSCGL
+budget: 10          # graphs per class
+r: 0.0              # sparsification ratio
+alpha: 0.2          # consistency weight
+noise: 0.05         # bit-flip probability for consistency training
+sample_noise: 0.1   # bit-flip probability when ranking graphs for the buffer
+n_perturb: 10
+
+# baselines (CGLB settings)
+ewc: {memory_strength: 10000}
+mas: {memory_strength: 10000}
+gem: {memory_strength: 0.5, n_memories: 100}
+lwf: {lambda_dist: 0.1, T: 0.2}
+twp: {lambda_l: 10000, lambda_t: 100}
